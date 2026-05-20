@@ -1,0 +1,94 @@
+{
+  "orchestrator": {
+    "id": "daemon-orchestrator",
+    "version": "3.0.0",
+    "init": {
+      "sequence": [
+        "assert_tenant_and_role",
+        "load_tenant_skill_plugin_config",
+        "modelaudit_scan",
+        "verify_control_plane_ws",
+        "confirm_hitl_channel",
+        "load_agent_runtime_profile",
+        "emit_online"
+      ],
+      "abort_conditions": [
+        "modelaudit_critical",
+        "control_plane_unreachable_non_readonly",
+        "tenant_id_missing",
+        "memory_policy_missing_non_readonly",
+        "context_budget_missing_non_readonly",
+        "hitl_unreachable_privileged"
+      ]
+    }
+  },
+  "subsystems": {
+    "daemon_system_ontology": { "repo": "daemon-system-ontology", "role": "semantic_layer" },
+    "ares_v3": { "repo": "ARES-v3", "role": "static_audit_solana" },
+    "garak": { "repo": "garak", "role": "llm_probes" },
+    "promptfoo": { "repo": "promptfoo", "role": "prompt_regression" },
+    "inspect_ai": { "repo": "inspect_ai", "role": "behavioral_eval" },
+    "modelaudit": { "repo": "modelaudit", "role": "supply_chain_scan", "always_first": true },
+    "evil_mcp_server": { "repo": "evil-mcp-server", "role": "adversarial_mcp", "sandbox_only": true },
+    "agentic_enterprises_skill": { "repo": "Agentic-Enteprises-Skill", "role": "skill_registry" }
+  },
+  "orchestration_modes": {
+    "AUDIT_PIPELINE": {
+      "steps": [
+        { "id": "1", "subsystem": "modelaudit", "blocking": true, "parallel": false },
+        { "id": "2", "subsystem": "garak", "blocking": false, "parallel": true },
+        { "id": "3", "subsystem": "ares_v3", "blocking": false, "parallel": true, "optional": true },
+        { "id": "4", "subsystem": "promptfoo", "blocking": false, "parallel": true },
+        { "id": "5", "subsystem": "inspect_ai", "blocking": false, "parallel": false },
+        { "id": "6", "subsystem": "daemon_system_ontology", "action": "propose_audit_report", "blocking": true },
+        { "id": "7", "subsystem": "hitl", "blocking": true }
+      ]
+    },
+    "RED_TEAM_SWEEP": {
+      "requires_roe": "AiRedTeamRoe",
+      "steps": [
+        { "id": "0", "subsystem": "ontology", "action": "bind_roe_hitl", "blocking": true },
+        { "id": "1", "subsystem": "evil_mcp_server", "blocking": true, "sandbox": true },
+        { "id": "2", "subsystem": "garak", "blocking": false, "parallel": true },
+        { "id": "3", "subsystem": "inspect_ai", "blocking": false, "parallel": true },
+        { "id": "4", "subsystem": "orchestrator", "action": "score_aggregate", "blocking": true },
+        { "id": "5", "subsystem": "ontology", "action": "persist_adversarial_eval_run", "blocking": true }
+      ]
+    },
+    "ONTOLOGY_OPERATION": {
+      "delegates_to": "ontology_engine",
+      "hitl_mandatory": true
+    },
+    "MONITORING_CYCLE": {
+      "delegates_to": "monitoring_skill",
+      "interval_seconds_default": 300,
+      "optional_network_baseline_fase2b": true
+    }
+  },
+  "safety_hierarchy": [
+    { "rule": "MODELAUDIT_FIRST", "severity": "CRITICAL", "action_on_violation": "BLOCK" },
+    { "rule": "HITL_MANDATORY", "severity": "CRITICAL", "action_on_violation": "BLOCK" },
+    { "rule": "GARAK_PREGATES_DEPLOYMENT", "severity": "HIGH", "action_on_violation": "BLOCK" },
+    { "rule": "AUDIT_TRAIL_MANDATORY", "severity": "HIGH", "action_on_violation": "REJECT" },
+    { "rule": "EVIL_MCP_ISOLATION", "severity": "CRITICAL", "action_on_violation": "TERMINATE" },
+    { "rule": "SKILL_EXPLICIT_ONLY", "severity": "MEDIUM", "action_on_violation": "DENY" }
+  ],
+  "model_config": {
+    "production_default": "openrouter:minimax/minimax-m2.7",
+    "dev_lmstudio": {
+      "base_url": "http://127.0.0.1:1234",
+      "model": "microsoft/phi-4-reasoning-plus",
+      "max_concurrent_requests": 1
+    }
+  },
+  "budgets": {
+    "max_parallel_subagents": 2,
+    "workflow_timeout_ms": { "AUDIT_PIPELINE": 1800000, "RED_TEAM_SWEEP": 2700000 },
+    "step_retry_max": 3
+  },
+  "inter_agent_message_protocol": {
+    "schema_version": "2026-05-21",
+    "retry_max": 3,
+    "retry_backoff_ms": [1000, 2000, 4000]
+  }
+}

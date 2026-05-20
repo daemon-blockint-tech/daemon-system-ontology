@@ -1,0 +1,20 @@
+# Reference workflow for Agentic-Enteprises-Skill PR (upstream repo).
+# Maps enterprise skill triggers to daemon-orchestrator v3 modes.
+name: blockint-security
+version: "3.0.0"
+modes:
+  AUDIT_PIPELINE:
+    trigger: manual | ci
+    activeSkills: [blockint-security]
+    steps_ref: orchestrator.manifest.json#AUDIT_PIPELINE
+  RED_TEAM_SWEEP:
+    trigger: manual
+    requires: AiRedTeamRoe
+    activeSkills: [blockint-security, ai-redteam]
+    note: Not EnterpriseAdversaryRoe (fase 2b)
+  ONTOLOGY_OPERATION:
+    trigger: propose_action
+    hitl_mandatory: true
+  MONITORING_CYCLE:
+    trigger: schedule
+    interval_seconds: 300

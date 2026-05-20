@@ -1,0 +1,21 @@
+objectType: AuditReport
+properties:
+  reportId:
+    type: string
+    required: true
+  taskId:
+    type: string
+    required: true
+  tenantId:
+    type: string
+    required: true
+  workflowRunId:
+    type: string
+  aggregateScore:
+    type: number
+  findingIds:
+    type: array
+    items: string
+  status:
+    type: string
+    enum: [DRAFT, PROPOSED, APPROVED, REJECTED]

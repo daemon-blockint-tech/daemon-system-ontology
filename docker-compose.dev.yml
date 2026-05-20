@@ -1,0 +1,15 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6381:6379"
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: daemon
+      POSTGRES_PASSWORD: daemon_test
+      POSTGRES_DB: daemon_test
+    ports:
+      - "5433:5432"
+  # evil-mcp and garak run via security-runner subprocess when tools/ are cloned.
+  # LM Studio runs on host :1234 — not containerized in v3.

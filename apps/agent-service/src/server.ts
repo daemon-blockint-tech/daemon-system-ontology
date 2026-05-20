@@ -8,6 +8,7 @@ import { TenantConfigStore } from './config/tenant-config.store.js';
 import { ControlPlaneLogClient } from './monitoring/control-plane-log.client.js';
 import { MonitoringScheduler } from './monitoring/monitoring.scheduler.js';
 import { z } from 'zod';
+import { runOrchestratorInitGate } from './orchestrator/orchestrator-init.js';
 
 export interface AgentServerConfig {
   port: number;
@@ -82,6 +83,26 @@ export async function buildAgentServer(config: AgentServerConfig) {
   });
 
   app.addHook('onReady', async () => {
+    const init = await runOrchestratorInitGate({
+      tenantId: config.defaultTenantId,
+      controlPlaneReachable: !!config.controlPlaneUrl,
+      hitlReachable: process.env.HITL_CHANNEL_ENABLED !== 'false',
+      readonly: process.env.ORCHESTRATOR_READONLY === 'true',
+      privileged: process.env.ORCHESTRATOR_PRIVILEGED === 'true',
+      skipModelAudit: process.env.SKIP_MODELAUDIT_INIT === 'true',
+    });
+    if (init.status === 'ABORT') {
+      console.error(
+        `[agent-service] orchestrator init ABORT: ${init.reason} (${init.abortCondition})`,
+      );
+      if (process.env.ORCHESTRATOR_INIT_FAIL_CLOSED === 'true') {
+        throw new Error(`orchestrator_init_abort:${init.abortCondition}`);
+      }
+    } else {
+      console.log(
+        `[agent-service] orchestrator ${init.status} sequence=${init.sequence.join(',')}`,
+      );
+    }
     monitoringScheduler.start();
   });
 

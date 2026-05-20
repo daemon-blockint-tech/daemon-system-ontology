@@ -1,0 +1,16 @@
+actions:
+  - id: propose_audit_report
+    objectType: AuditReport
+    requiresApproval: true
+  - id: propose_security_run
+    objectType: SecurityRun
+    requiresApproval: true
+  - id: ingest_finding
+    objectType: Finding
+    requiresApproval: true
+  - id: bind_roe_hitl
+    objectType: AiRedTeamRoe
+    requiresApproval: true
+  - id: persist_adversarial_eval_run
+    objectType: AdversarialEvalRun
+    requiresApproval: true

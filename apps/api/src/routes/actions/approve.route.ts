@@ -14,15 +14,33 @@ export const actionsApproveRoute: FastifyPluginAsync = async (fastify) => {
       return reply.code(404).send({ error: 'Proposal not found or expired' });
     }
 
-    const result = await fastify.engine.actions.executeAction(
-      proposal.actionTypeId,
-      proposal.payload,
-      {
-        userId: request.userId,
-        legalEntityId: request.legalEntityId,
-        roleId: request.roleId,
-      }
-    );
+    let result: unknown;
+
+    if (proposal.actionTypeId === 'propose_audit_report') {
+      const { executeBlockintAuditApproval } = await import('@daemon/orchestrator');
+      const payload = proposal.payload as {
+        tenantId?: string;
+        taskId?: string;
+        mode?: string;
+        snapshot?: import('@daemon/orchestrator').ResponseContract;
+      };
+      result = await executeBlockintAuditApproval({
+        tenantId: payload.tenantId ?? request.tenantId,
+        taskId: payload.taskId ?? proposalId,
+        mode: (payload.mode as 'AUDIT_PIPELINE') ?? 'AUDIT_PIPELINE',
+        snapshot: payload.snapshot,
+      });
+    } else {
+      result = await fastify.engine.actions.executeAction(
+        proposal.actionTypeId,
+        proposal.payload,
+        {
+          userId: request.userId,
+          legalEntityId: request.legalEntityId,
+          roleId: request.roleId,
+        }
+      );
+    }
 
     await fastify.engine.audit.recordDecision(proposalId, 'approved', request.userId);
     await fastify.engine.audit.recordExecution(proposalId);

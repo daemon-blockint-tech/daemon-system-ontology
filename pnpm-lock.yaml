@@ -29,9 +29,15 @@ importers:
       '@daemon/ontology-sdk':
         specifier: workspace:*
         version: link:../../packages/ontology-sdk
+      '@daemon/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
       '@daemon/plugin-sdk':
         specifier: workspace:*
         version: link:../../packages/plugin-sdk
+      '@daemon/security-runner':
+        specifier: workspace:*
+        version: link:../../packages/security-runner
       '@langchain/core':
         specifier: ^1.1.0
         version: 1.1.47(openai@5.23.2(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
@@ -81,6 +87,9 @@ importers:
       '@daemon/ontology-sdk':
         specifier: workspace:*
         version: link:../../packages/ontology-sdk
+      '@daemon/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
       '@fastify/jwt':
         specifier: ^9.0.0
         version: 9.1.0
@@ -205,6 +214,25 @@ importers:
         specifier: ^1.6.0
         version: 1.6.1(@types/node@20.19.41)
 
+  apps/orchestrator-worker:
+    dependencies:
+      '@daemon/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
+      '@daemon/security-runner':
+        specifier: workspace:*
+        version: link:../../packages/security-runner
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.41
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      vitest:
+        specifier: ^1.6.0
+        version: 1.6.1(@types/node@20.19.41)
+
   packages/ontology-engine:
     dependencies:
       '@daemon/ontology-language':
@@ -286,6 +314,25 @@ importers:
         specifier: ^1.6.0
         version: 1.6.1(@types/node@20.19.41)
 
+  packages/orchestrator:
+    dependencies:
+      '@daemon/security-runner':
+        specifier: workspace:*
+        version: link:../security-runner
+      zod:
+        specifier: ^3.23.0
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.41
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      vitest:
+        specifier: ^1.6.0
+        version: 1.6.1(@types/node@20.19.41)
+
   packages/plugin-sdk:
     dependencies:
       '@daemon/ontology-engine':
@@ -309,6 +356,18 @@ importers:
       zod:
         specifier: ^3.23.0
         version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.41
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      vitest:
+        specifier: ^1.6.0
+        version: 1.6.1(@types/node@20.19.41)
+
+  packages/security-runner:
     devDependencies:
       '@types/node':
         specifier: ^20.0.0

@@ -1,0 +1,18 @@
+objectType: AiRedTeamRoe
+description: Rules of engagement for LLM adversarial tooling (garak, inspect_ai, evil_mcp) — not enterprise adversary simulation
+properties:
+  roeId:
+    type: string
+    required: true
+  tenantId:
+    type: string
+    required: true
+  authorizedBy:
+    type: string
+  scope:
+    type: string
+  sandboxRequired:
+    type: boolean
+    default: true
+  expiresAt:
+    type: datetime

@@ -1,0 +1,34 @@
+# Blockint security — OrchestratorTask
+objectType: OrchestratorTask
+properties:
+  taskId:
+    type: string
+    required: true
+  tenantId:
+    type: string
+    required: true
+  mode:
+    type: string
+    enum:
+      - AUDIT_PIPELINE
+      - RED_TEAM_SWEEP
+      - ONTOLOGY_OPERATION
+      - MONITORING_CYCLE
+    required: true
+  workflowRunId:
+    type: string
+  status:
+    type: string
+    enum:
+      - PENDING
+      - RUNNING
+      - PENDING_APPROVAL
+      - COMPLETE
+      - BLOCKED
+      - TERMINATED
+  roeId:
+    type: string
+  proposalRef:
+    type: string
+  createdAt:
+    type: datetime
