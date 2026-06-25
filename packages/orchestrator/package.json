@@ -1,0 +1,38 @@
+{
+  "name": "@daemon/orchestrator",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "daemon-orchestrator": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest/load.d.ts",
+      "import": "./dist/manifest/load.js",
+      "default": "./dist/manifest/load.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && cp orchestrator.manifest.json dist/orchestrator.manifest.json",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "dev:check-lmstudio": "node dist/cli.js check-lmstudio"
+  },
+  "dependencies": {
+    "@daemon/security-runner": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

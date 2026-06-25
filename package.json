@@ -6,7 +6,13 @@
     "build": "turbo build",
     "test": "turbo test",
     "lint": "turbo lint",
-    "dev": "turbo dev"
+    "dev": "turbo dev",
+    "orchestrator:run": "pnpm --filter @daemon/orchestrator build && node packages/orchestrator/dist/cli.js run --mode=AUDIT_PIPELINE",
+    "orchestrator:run:live": "pnpm --filter @daemon/orchestrator build && node packages/orchestrator/dist/cli.js run --mode=AUDIT_PIPELINE --live",
+    "security:smoke": "pnpm --filter @daemon/security-runner build && node packages/security-runner/dist/cli.js smoke",
+    "security:smoke:live": "pnpm --filter @daemon/security-runner build && node packages/security-runner/dist/cli.js smoke --live",
+    "dev:check-lmstudio": "pnpm --filter @daemon/orchestrator build && node packages/orchestrator/dist/cli.js check-lmstudio",
+    "blockint:clone": "chmod +x tools/clone-blockint.sh && ./tools/clone-blockint.sh"
   },
   "devDependencies": {
     "turbo": "^2.0.0",

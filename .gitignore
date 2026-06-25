@@ -8,3 +8,12 @@ dist/
 coverage/
 *.log
 .DS_Store
+.blockint-artifacts/
+.blockint-snapshots/
+tools/garak/
+tools/promptfoo/
+tools/inspect_ai/
+tools/modelaudit/
+tools/evil-mcp-server/
+tools/ARES-v3/
+tools/Agentic-Enteprises-Skill/

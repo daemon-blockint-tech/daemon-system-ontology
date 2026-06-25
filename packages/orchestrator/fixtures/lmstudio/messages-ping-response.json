@@ -1,0 +1,9 @@
+{
+  "id": "msg_fixture_ping",
+  "type": "message",
+  "role": "assistant",
+  "model": "microsoft/phi-4-reasoning-plus",
+  "stop_reason": "end_turn",
+  "content": [{ "type": "text", "text": "pong" }],
+  "usage": { "input_tokens": 4, "output_tokens": 2 }
+}

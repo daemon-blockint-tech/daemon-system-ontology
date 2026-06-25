@@ -1,0 +1,17 @@
+objectType: EnterpriseAdversaryRoe
+description: Enterprise red-team / adversary simulation ROE — fase 2b only; separate from AiRedTeamRoe
+properties:
+  roeId:
+    type: string
+    required: true
+  tenantId:
+    type: string
+    required: true
+  engagementType:
+    type: string
+  networkBaselineAllowed:
+    type: boolean
+    default: false
+  deferredPhase:
+    type: string
+    default: fase2b

@@ -1,0 +1,17 @@
+objectType: ContextBudgetProfile
+properties:
+  tenantId:
+    type: string
+    required: true
+  maxInputTokens:
+    type: number
+    required: true
+  maxOutputTokens:
+    type: number
+    required: true
+  truncateStrategy:
+    type: string
+    enum: [head, tail, middle_summary]
+  hardStopOnExceed:
+    type: boolean
+    default: true

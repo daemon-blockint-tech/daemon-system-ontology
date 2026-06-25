@@ -10,6 +10,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@daemon/orchestrator": "workspace:*",
     "@daemon/ontology-engine": "workspace:*",
     "@daemon/ontology-sdk": "workspace:*",
     "@daemon/ontology-language": "workspace:*",

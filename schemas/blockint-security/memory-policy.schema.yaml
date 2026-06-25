@@ -1,0 +1,15 @@
+objectType: MemoryPolicy
+properties:
+  tenantId:
+    type: string
+    required: true
+  scope:
+    type: string
+    enum: [session, tenant, global]
+  maxEntries:
+    type: number
+  retentionHours:
+    type: number
+  allowCrossTenantRead:
+    type: boolean
+    default: false

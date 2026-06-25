@@ -8,6 +8,7 @@ import {
   defaultPlugins,
   monitoringPlugin,
   ontologyCorePlugin,
+  securityCorePlugin,
   type PluginContext,
 } from '../index.js';
 
@@ -47,6 +48,7 @@ describe('plugin-sdk public API', () => {
       'ontology/core',
       'analytics/core',
       'monitoring/core',
+      'security/core',
     ]);
     expect(ontologyCorePlugin.category).toBe('ontology');
     expect(analyticsPlugin.category).toBe('analytics');
@@ -60,6 +62,7 @@ describe('plugin-sdk public API', () => {
     expect(registry.has('ontology/core')).toBe(true);
     expect(registry.has('analytics/core')).toBe(true);
     expect(registry.has('monitoring/core')).toBe(true);
+    expect(registry.has('security/core')).toBe(true);
   });
 
   it('activates selected plugins and builds their tools for a tenant context', async () => {
